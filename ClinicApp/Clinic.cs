@@ -17,6 +17,7 @@ public class Clinic
     public AnalyticsManager Analytics { get; }
     public TreatmentPlanManager TreatmentPlans { get; }
     public ReportManager Reports { get; }
+    public AppointmentPipeline Pipeline { get; }
 
     public ClinicLogger Logger { get; }
     public ClinicExporter Exporter { get; }
@@ -38,6 +39,7 @@ public class Clinic
         Analytics = new AnalyticsManager(Appointments, Doctors, Patients);
         TreatmentPlans = new TreatmentPlanManager();
         Reports = new ReportManager(Appointments, Doctors, Patients);
+        Pipeline = new AppointmentPipeline();
 
         Logger = new ClinicLogger();
         Exporter = new ClinicExporter(this);
